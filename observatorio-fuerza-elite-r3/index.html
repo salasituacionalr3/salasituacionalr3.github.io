@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Observatorio Fuerza Élite R3</title>
+<link rel="stylesheet" href="assets/vendor/fonts.css">
+<style>
+  :root {
+    --fondo: #0b1d3a; --fondo2: #10294f; --tarjeta: #ffffff; --texto: #13233f; --suave: #5b6b85;
+    --azul: #1f5fbf; --azul2: #174a96; --borde: #d6dce6; --error: #b42318; --barra: #0b1d3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--texto);
+    background: radial-gradient(1200px 600px at 50% -10%, var(--fondo2), var(--fondo)); }
+  body { display: flex; flex-direction: column; min-height: 100%; }
+  .cab { display: flex; align-items: center; gap: 16px; padding: 14px max(16px, 4vw); background: #1b3350; color: #fff;
+    border-bottom: 2px solid #c9a227; }
+  .marca { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .marca img { height: 60px; width: auto; display: block; }
+  .msp { font-weight: 700; font-size: 18px; line-height: 1.15; letter-spacing: .6px; text-transform: uppercase; }
+  .sep { width: 1px; height: 44px; background: rgba(255,255,255,.55); margin: 0 4px; }
+  .gob { font-weight: 500; font-size: 14px; line-height: 1.25; letter-spacing: .8px; text-transform: uppercase; opacity: .9; }
+  .cab-der { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .nombre { font-weight: 600; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acciones { display: flex; gap: 8px; }
+  .acciones[hidden] { display: none; }
+  .acciones button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 3px;
+    padding: 7px 14px; font-size: 14px; cursor: pointer; }
+  .acciones button:hover { background: rgba(255,255,255,.14); }
+  @media (max-width: 960px) { .sep, .gob { display: none; } .nombre { font-size: 15px; } }
+  @media (max-width: 480px) { .cab { padding: 10px 14px; } .msp { font-size: 13px; } .marca img { height: 44px; } .nombre { display: none; } }
+  body.app .nombre { display: block; }
+  @media (max-width: 480px) { body.app .msp { display: none; } }
+  #entrada { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    background: linear-gradient(rgba(11,29,58,.35), rgba(11,29,58,.7)), url(assets/fondo.jpg?v=3) center 40% / cover no-repeat; }
+  @media (min-width: 900px) { #entrada { justify-content: flex-end; padding-right: 4vw;
+    background-size: auto, cover; background-size: auto, auto max(112%, 57vw); background-position: center, 100% 0%; } }
+  .tarjeta { width: 100%; max-width: 400px; background: var(--tarjeta); border-radius: 14px; padding: 32px 28px 26px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35); text-align: center; }
+  .escudo { width: 56px; height: 56px; margin: 0 auto 14px; display: block; }
+  .logos { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+  .logos img { height: 56px; width: auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .2px; }
+  .sub { color: var(--suave); font-size: 14px; margin: 0 0 22px; }
+  label { display: block; text-align: left; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .campo { position: relative; }
+  input[type=password], input[type=text] { width: 100%; font-size: 16px; padding: 12px 44px 12px 12px; border: 1px solid var(--borde);
+    border-radius: 8px; outline: none; }
+  input:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(31,95,191,.18); }
+  .ver { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; cursor: pointer;
+    color: var(--suave); font-size: 13px; padding: 6px; }
+  button.entrar { width: 100%; margin-top: 14px; padding: 12px; font-size: 16px; font-weight: 600; color: #fff;
+    background: var(--azul); border: 0; border-radius: 8px; cursor: pointer; }
+  button.entrar:hover { background: var(--azul2); }
+  button.entrar:disabled { opacity: .7; cursor: wait; }
+  .msg { min-height: 20px; margin-top: 12px; font-size: 14px; }
+  .msg.error { color: var(--error); }
+  .pie { margin-top: 18px; font-size: 12px; color: var(--suave); }
+  /* Estilo informe oficial: papel, filetes y serifa de documento */
+  :root { --tarjeta: #f3eee2; --texto: #1b1d22; --suave: #58554c; --azul: #17356b; --azul2: #0f2650; --borde: #8a8472; --error: #a3202a; }
+  body { font-family: "Libre Franklin", "Franklin Gothic Medium", "Segoe UI", system-ui, sans-serif; }
+  .tarjeta { border-radius: 0; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,.35); border-top: 4px double #1b1d22; padding: 28px 28px 24px; }
+  .logos { justify-content: flex-start; }
+  .escudo { margin-left: 0; }
+  h1 { font-family: "Libre Caslon Text", Georgia, serif; font-size: 24px; line-height: 1.2; letter-spacing: -.005em; padding-bottom: 10px; border-bottom: 1px solid #1b1d22; margin-bottom: 10px; }
+  label { text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700; }
+  input[type=password], input[type=text] { border-radius: 0; background: #fbf8f1; border: 1px solid var(--borde); }
+  input:focus { border-color: var(--azul); box-shadow: 0 0 0 2px #f3eee2, 0 0 0 4px var(--azul); }
+  button.entrar { border-radius: 0; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; }
+  .acciones button { border-radius: 0; }
+  html:has(body.app), body.app { height: 100%; }
+  #app { display: none; flex: 1; flex-direction: column; min-height: 0; }
+  #app.on { display: flex; }
+  #marco { flex: 1; width: 100%; border: 0; background: #fff; }
+  #cargando { flex: 1; display: none; align-items: center; justify-content: center; background: #f4f6fa; color: var(--suave); }
+  /* Sala de resultados */
+  :root { --tarjeta: #0e2347; --texto: #eaf0ff; --suave: #9fb2da; --azul: #2f7bff; --azul2: #4d8dff; --borde: #3a5288; --error: #ff7b8e; }
+  body { font-family: "Barlow", system-ui, sans-serif; color: var(--texto); }
+  .cab { background: #050f22; border-bottom: 2px solid #e3b64d; }
+  .msp, .nombre { font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; }
+  .nombre { font-weight: 700; text-transform: uppercase; font-size: 22px; }
+  #entrada { background: linear-gradient(rgba(5,15,34,.55), rgba(5,15,34,.85)), url(assets/fondo.jpg?v=3) center 40% / cover no-repeat; }
+  @media (min-width: 900px) { #entrada { background-size: auto, auto max(112%, 57vw); background-position: center, 100% 0%; } }
+  .tarjeta { background: #0e2347; border: 0; border-left: 4px solid #2f7bff; padding: 0 0 24px; max-width: 400px; position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); box-shadow: none; }
+  .tarjeta::before { content: ""; display: block; height: 6px; background: linear-gradient(90deg, #2f7bff 0 20%, #fff 20% 30%, #e0233f 30% 70%, #fff 70% 80%, #2f7bff 80%); }
+  .tarjeta > * { margin-left: 26px; margin-right: 26px; position: relative; z-index: 1; }
+  .tarjeta::after { content: ""; position: absolute; right: -56px; bottom: -64px; width: 200px; height: 200px; background: url(assets/logo1.png) center/contain no-repeat; opacity: .12; pointer-events: none; }
+  .escudo { display: none; }
+  .kick { display: block; font-weight: 600; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #e3b64d; margin-top: 24px; }
+  .logo2 { height: 84px; display: block; margin-top: 22px; position: relative; }
+  h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 46px; line-height: .94; text-transform: uppercase; letter-spacing: .01em; border: 0; padding: 0; margin-top: 10px; margin-bottom: 8px; color: #fff; }
+  h1 em { font-style: normal; color: #4d8dff; }
+  .sub { color: #9fb2da; margin-bottom: 22px; }
+  label { color: #9fb2da; text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 600; }
+  input[type=password], input[type=text] { background: #0a1c3c; color: #fff; border: 1px solid #3a5288; border-radius: 0; }
+  input:focus { border-color: #e3b64d; box-shadow: none; }
+  .ver { color: #e3b64d; }
+  button.entrar { background: #e3b64d; color: #07152e; border-radius: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; }
+  button.entrar:hover { background: #f0c55f; }
+  .pie { color: #9fb2da; }
+  .logos { display: none !important; }
+  button.entrar { width: calc(100% - 52px); }
+</style>
+</head>
+<body>
+<header class="cab">
+  <div class="marca">
+    <img src="assets/logo-msp.png" alt="" onerror="this.remove()">
+    <span class="msp">Ministerio de<br>Seguridad Pública</span>
+    <span class="sep"></span>
+    <span class="gob">Gobierno<br>de Costa Rica</span>
+  </div>
+  <div class="cab-der">
+    <span class="nombre">Observatorio Fuerza Élite R3</span>
+    <span class="acciones" id="acciones" hidden>
+      <button type="button" id="recargar">Actualizar</button>
+      <button type="button" id="salir">Salir</button>
+    </span>
+  </div>
+</header>
+<main id="entrada">
+  <form class="tarjeta" id="form" autocomplete="off">
+    <div class="logos" id="logos" hidden></div>
+    <svg class="escudo" id="escudo" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 4 8 13v17c0 15 10.5 25.5 24 30 13.5-4.5 24-15 24-30V13L32 4z" fill="#0b1d3a"/>
+      <path d="M32 9 13 16.2V30c0 12 8.2 20.6 19 24.6C42.8 50.6 51 42 51 30V16.2L32 9z" fill="#1f5fbf"/>
+      <rect x="24" y="29" width="16" height="13" rx="2" fill="#fff"/>
+      <path d="M27 29v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="3"/>
+    </svg>
+    <span class="kick">Observatorio · Fuerza Pública · Cartago</span><h1>Fuerza <em>Élite</em> R3</h1>
+    <p class="sub">Región 3 · Cartago · Acceso restringido</p>
+    <label for="clave">Contraseña</label>
+    <div class="campo">
+      <input type="password" id="clave" required autofocus autocomplete="current-password">
+      <button type="button" class="ver" id="ver">Ver</button>
+    </div>
+    <button class="entrar" id="entrar" type="submit">Entrar</button>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="pie">Uso interno. No compartir.</div>
+  </form>
+</main>
+
+<div id="app">
+  <div id="cargando">Cargando datos…</div>
+  <iframe id="marco" title="Tablero" hidden></iframe>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var CLAVE_SESION = 'obs_cfg';
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = null;
+
+  function deB64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function aviso(t, error) { $('msg').textContent = t || ''; $('msg').className = 'msg' + (error ? ' error' : ''); }
+
+  function aB64(u) { var t = ''; for (var i = 0; i < u.length; i++) t += String.fromCharCode(u[i]); return btoa(t); }
+  function sinCache(u) { return fetch(u, { cache: 'no-store' }); }
+
+  // Con la contraseña se saca la llave del sitio y con ella se abre la configuración (dirección y llave de los datos).
+  async function descifrar(clave) {
+    var r = await sinCache('config.enc.json');
+    if (!r.ok) throw new Error('sin-config');
+    var c = await r.json();
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(clave), 'PBKDF2', false, ['deriveBits']);
+    var bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: deB64(c.sal), iterations: c.it, hash: 'SHA-256' }, base, 256));
+    try {
+      var k = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+      var p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(c.iv) }, k, deB64(c.ct));
+      var o = JSON.parse(new TextDecoder().decode(p));
+      o.k = aB64(bits);
+      return o;
+    } catch (e) { throw new Error('clave'); }
+  }
+
+  // El tablero viaja cifrado dentro del sitio (tablero.enc.json) y se abre con la misma llave.
+  // Devuelve null si esta publicación todavía no lo trae; lanza 'clave' si la llave ya no sirve.
+  var plantilla = null;
+  async function leerTablero() {
+    var r;
+    try { r = await sinCache('tablero.enc.json'); } catch (e) { throw new Error('red'); }
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('red');
+    var c = await r.json();
+    try {
+      var k = await crypto.subtle.importKey('raw', deB64(cfg.k), 'AES-GCM', false, ['decrypt']);
+      var p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(c.iv) }, k, deB64(c.ct));
+      return new TextDecoder().decode(p);
+    } catch (e) { throw new Error('clave'); }
+  }
+
+  // Homicidios y heridos del OIJ: se agregan al tablero antes de mostrarlo.
+  // Viajan cifrados (hechos.enc.json, misma llave). Si la publicación no los trae, se intenta el archivo sin cifrar.
+  async function leerHechos() {
+    try {
+      var r = await sinCache('hechos.enc.json');
+      if (r.ok) {
+        var c = await r.json();
+        var k = await crypto.subtle.importKey('raw', deB64(cfg.k), 'AES-GCM', false, ['decrypt']);
+        var p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(c.iv) }, k, deB64(c.ct));
+        return new TextDecoder().decode(p);
+      }
+    } catch (e) {}
+    try { var r2 = await sinCache('datos/hechos.json'); if (r2.ok) return await r2.text(); } catch (e) {}
+    return '[]';
+  }
+  function seguro(json) { return json.replace(/<\//g, '<\\/'); }
+  function conHechos(html, json) {
+    var tag = '<script type="application/json" id="data-hechos">' + seguro(json) + '<\/script>';
+    var i = html.indexOf('<head>');
+    return i >= 0 ? html.slice(0, i + 6) + tag + html.slice(i + 6) : tag + html;
+  }
+  function bloque(html, id) {
+    var a = '<script type="application/json" id="data-' + id + '">';
+    var i = html.indexOf(a); if (i < 0) return null;
+    var j = html.indexOf('<\/script>', i); if (j < 0) return null;
+    return html.slice(i + a.length, j);
+  }
+
+  // Los datos salen en vivo de la Google Sheet por Apps Script.
+  // Camino nuevo: Apps Script entrega solo los datos (formato=json).
+  // Camino anterior: si Apps Script aún tiene el código viejo, entrega la página completa (formato=html);
+  // de ahí se toman solo los datos y se muestran con el tablero del sitio.
+  var MODO = 'obs_modo';
+  async function pedir(formato) {
+    var r = await fetch(cfg.url + '?formato=' + formato + '&llave=' + encodeURIComponent(cfg.llave), { cache: 'no-store', credentials: 'omit' });
+    var t = await r.text();
+    if (t.indexOf('Acceso restringido') >= 0 && t.length < 2000) throw new Error('llave');
+    if (!r.ok) throw new Error('red');
+    return t;
+  }
+  async function leerDatos() {
+    var modo = null;
+    try { modo = sessionStorage.getItem(MODO); } catch (e) {}
+    if (modo !== 'html') {
+      try {
+        var d = JSON.parse(await pedir('json'));
+        if (d && Array.isArray(d.cortes) && Array.isArray(d.general)) {
+          return { cortes: JSON.stringify(d.cortes), general: JSON.stringify(d.general), html: null };
+        }
+      } catch (e) { if (e.message === 'llave') throw e; }
+    }
+    var html = await pedir('html');
+    var c = bloque(html, 'cortes'), g = bloque(html, 'general');
+    if (c === null || g === null) throw new Error('red');
+    try { JSON.parse(c); JSON.parse(g); } catch (e) { throw new Error('red'); }
+    try { sessionStorage.setItem(MODO, 'html'); } catch (e) {}
+    return { cortes: c, general: g, html: html };
+  }
+
+  function cerrarSesion() {
+    try { sessionStorage.removeItem(CLAVE_SESION); sessionStorage.removeItem(MODO); } catch (e) {}
+    cfg = null; plantilla = null; $('marco').srcdoc = ''; location.reload();
+  }
+
+  async function cargarTablero() {
+    $('marco').hidden = true;
+    $('cargando').style.display = 'flex';
+    $('cargando').textContent = 'Cargando datos…';
+    try {
+      // El tablero se vuelve a leer en cada carga: así "Actualizar" también trae la última versión publicada.
+      var partes = await Promise.all([leerTablero(), leerDatos(), leerHechos()]);
+      if (partes[0]) plantilla = partes[0];
+      var d = partes[1], html;
+      if (plantilla) {
+        html = plantilla.replace('<?!= cortes ?>', function () { return seguro(d.cortes); })
+                        .replace('<?!= general ?>', function () { return seguro(d.general); });
+      } else if (d.html) {
+        html = d.html;              // publicación sin tablero cifrado: se muestra el de Apps Script
+      } else { throw new Error('red'); }
+      $('marco').srcdoc = conHechos(html, partes[2]);
+      $('marco').hidden = false;
+      $('cargando').style.display = 'none';
+    } catch (e) {
+      if (e.message === 'clave') { cerrarSesion(); return; }   // cambió la contraseña del sitio: se pide de nuevo
+      $('cargando').textContent = e.message === 'llave'
+        ? 'El tablero no aceptó la llave de acceso. Hay que revisar la configuración.'
+        : 'No se pudo cargar el tablero. Revise la conexión y toque "Actualizar".';
+    }
+  }
+
+  function abrir() {
+    $('entrada').style.display = 'none';
+    $('acciones').hidden = false;
+    document.body.classList.add('app');
+    $('app').classList.add('on');
+    cargarTablero();
+  }
+
+  $('form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    $('entrar').disabled = true;
+    aviso('Verificando…');
+    try {
+      cfg = await descifrar($('clave').value);
+      try { sessionStorage.setItem(CLAVE_SESION, JSON.stringify(cfg)); } catch (e) {}
+      $('clave').value = '';
+      aviso('');
+      abrir();
+    } catch (e) {
+      aviso(e.message === 'clave' ? 'Contraseña incorrecta.' : 'El sitio todavía no está configurado.', true);
+      $('clave').select();
+    } finally {
+      $('entrar').disabled = false;
+    }
+  });
+
+  $('ver').addEventListener('click', function () {
+    var i = $('clave'); var oculto = i.type === 'password';
+    i.type = oculto ? 'text' : 'password'; this.textContent = oculto ? 'Ocultar' : 'Ver'; i.focus();
+  });
+  $('recargar').addEventListener('click', cargarTablero);
+  $('salir').addEventListener('click', cerrarSesion);
+
+  // Logos opcionales: si existen assets/logo1.png y assets/logo2.png se muestran arriba.
+  ['assets/logo1.png'].forEach(function (src) {
+    var img = new Image();
+    img.onload = function () { $('logos').appendChild(img); $('logos').hidden = false; $('escudo').style.display = 'none'; };
+    img.alt = ''; img.src = src;
+  });
+
+  try { cfg = JSON.parse(sessionStorage.getItem(CLAVE_SESION) || 'null'); } catch (e) { cfg = null; }
+  if (cfg && cfg.url && cfg.llave && cfg.k) abrir(); else cfg = null;
+})();
+</script>
+</body>
+</html>
